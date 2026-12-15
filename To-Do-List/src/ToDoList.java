@@ -1,11 +1,11 @@
 import java.util.Scanner;
 
 public class ToDoList {
-    static Scanner scanner = new Scanner(System.in);
-    static final int MAX = 100;
-    static String[] tasks = new String[MAX];
-    static boolean[] done = new boolean[MAX];
-    static int count = 0;
+    private static Scanner scanner = new Scanner(System.in);
+    private static final int MAX_TASKS = 100;
+    private static String[] tasks = new String[MAX_TASKS];
+    private static boolean[] done = new boolean[MAX_TASKS];
+    private static int count = 0;
 
     public static void main(String[] args) {
 
@@ -26,8 +26,9 @@ public class ToDoList {
             }
         }
     }
-    static void printMenu() {
-        System.out.println("\n"+">>> Меню:");
+
+    private static void printMenu() {
+        System.out.println("\n" + ">>> Меню:");
         System.out.println("1. Добавить задачу");
         System.out.println("2. Показать все задачи");
         System.out.println("3. Удалить задачу (по номеру)");
@@ -35,36 +36,32 @@ public class ToDoList {
         System.out.println("0. Выход");
     }
 
-    static void addTasks() {
-        if (count >= MAX) {
+    private static void addTasks() {
+        if (count >= MAX_TASKS) {
             System.out.println("Список задач переполнен!");
             return;
         }
-        System.out.print("Введите описание новой задачи: ");
-        String newTask = scanner.nextLine();
-        if (newTask.isBlank()) {
-            System.out.println("Недопустимое описание новой задачи");
-            return;
-        }
+        String newTask = readNewTaskIsBlank("Введите описание новой задачи: ");
+//        System.out.print("Недопустимое описание новой задачи. Введите корректное описание новой задачи: ");
         tasks[count] = newTask;
         done[count] = false;
         count++;
         System.out.println("Задача добавлена!");
     }
 
-    static void showTasks() {
+    private static void showTasks() {
         if (count == 0) {
             System.out.println("Список задач пуст.");
             return;
         }
         System.out.println("Список задач:");
-        for (int i = 0 ; i < count; i++) {
+        for (int i = 0; i < count; i++) {
             String completed = done[i] ? "[X]" : "[ ]";
-            System.out.println((i+1) + ". " + completed + " " + tasks[i]);
+            System.out.println((i + 1) + ". " + completed + " " + tasks[i]);
         }
     }
 
-    static void deleteTasks() {
+    private static void deleteTasks() {
         if (count == 0) {
             System.out.println("Список задач пуст.");
             return;
@@ -76,25 +73,25 @@ public class ToDoList {
         }
         int number = deleteTask - 1;
         String removed = tasks[number];
-        for (int i = number; i < (count-1); i++) {
-            tasks[i] = tasks[i+1];
-            done[i] = done[i+1];
+        for (int i = number; i < (count - 1); i++) {
+            tasks[i] = tasks[i + 1];
+            done[i] = done[i + 1];
         }
-            tasks[count - 1] = null;
-            done[count - 1] = false;
-            count--;
-            System.out.println("Задача удалена!");
+        tasks[count - 1] = null;
+        done[count - 1] = false;
+        count--;
+        System.out.println("Задача удалена!");
     }
 
-    static void completeTasks() {
+    private static void completeTasks() {
         if (count == 0) {
             System.out.println("Список задач пуст.");
             return;
         }
         int completedTask = readInt("Введите номер выполненной задачи: ");
         if (completedTask < 1 || completedTask > count) {
-                System.out.println("Задача не найдена!");
-                return;
+            System.out.println("Задача не найдена!");
+            return;
         }
         int number = completedTask - 1;
         if (done[number]) {
@@ -106,7 +103,7 @@ public class ToDoList {
         }
     }
 
-    static int readInt(String prompt) {
+    private static int readInt(String prompt) {
         while (true) {
             System.out.print(prompt);
             String line = ToDoList.scanner.nextLine();
@@ -115,6 +112,17 @@ public class ToDoList {
             } catch (NumberFormatException e) {
                 System.out.println("Ошибка: введите число.");
             }
+        }
+    }
+
+    private static String readNewTaskIsBlank (String prompt) {
+        while (true) {
+            System.out.print(prompt);
+            String newTask = ToDoList.scanner.nextLine();
+            if (!newTask.isBlank()) {
+                return newTask;
+            }
+            System.out.print("Недопустимое описание задачи. ");
         }
     }
 }
